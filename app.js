@@ -310,15 +310,70 @@
   };
 
   // ------------------------------------------------------------------------
-  // 2. FULL-BLEED CINEMATIC ZOOMSLIDER HERO (SLOW REGAL PACE + RE-ENTRANCE)
+  // 2. FULL-BLEED CINEMATIC ZOOMSLIDER HERO (SLOW REGAL PACE + UNIQUE COPY PER SLIDE)
   // ------------------------------------------------------------------------
+  const HERO_SLIDES_COPY = [
+    {
+      script: "moda en uñas",
+      titleHtml: "ARTE EN MANICURA",
+      long: false,
+      tagline: "Colores creativos. Siempre a la moda. La mejor calidad.",
+      ctaLabel: "Ver más",
+      ctaHref: "#carta",
+    },
+    {
+      script: "cuidado y precisión",
+      titleHtml: "TUS MANOS EN<br>MANOS PROFESIONALES",
+      long: true,
+      tagline: "Técnicas que protegen tu uña natural. Acabados impecables que duran semanas.",
+      ctaLabel: "Conocer el salón",
+      ctaHref: "#ritual",
+    },
+    {
+      script: "diseño a medida",
+      titleHtml: "NAIL ART DE AUTOR",
+      long: false,
+      tagline: "Cada detalle pintado a mano. Diseños únicos hechos para destacar.",
+      ctaLabel: "Ver galería",
+      ctaHref: "#lookbook",
+    },
+    {
+      script: "belleza que se siente",
+      titleHtml: "EXPERIENCIA QUE<br>SE RECUERDA",
+      long: true,
+      tagline: "Manicura, pedicura spa y diseño de mirada en el corazón de Basauri.",
+      ctaLabel: "Reservar cita",
+      ctaHref: "#reservar",
+    },
+  ];
+
   const heroSlides = document.querySelectorAll(".hero-slide");
   const heroBullets = document.querySelectorAll(".hero-bullet");
   const heroCenter = document.getElementById("heroCenter");
+  const heroScript = document.getElementById("heroScript");
+  const heroDisplay = document.getElementById("heroDisplay");
+  const heroTagline = document.getElementById("heroTagline");
+  const heroCta = document.getElementById("heroCta");
   const SLIDE_INTERVAL_MS = 7200;
   let currentSlide = 0;
   let slideTimer = null;
   let textSwapTimer = null;
+
+  function applySlideCopy(idx) {
+    const data = HERO_SLIDES_COPY[idx];
+    if (!data) return;
+    if (heroScript) heroScript.textContent = data.script;
+    if (heroDisplay) {
+      heroDisplay.innerHTML = data.titleHtml;
+      heroDisplay.classList.toggle("is-long", Boolean(data.long));
+    }
+    if (heroTagline) heroTagline.textContent = data.tagline;
+    if (heroCta) {
+      heroCta.href = data.ctaHref;
+      const labelSpan = heroCta.querySelector("span:first-child");
+      if (labelSpan) labelSpan.textContent = data.ctaLabel;
+    }
+  }
 
   function triggerHeroTextEntrance() {
     if (!heroCenter) return;
@@ -363,10 +418,11 @@
 
     currentSlide = next;
 
-    // 4. Replay the staggered luxury text reveal as the new photograph settles
+    // 4. Swap to the new slide's tailored Spanish copy & replay staggered reveal
     textSwapTimer = setTimeout(() => {
+      applySlideCopy(next);
       triggerHeroTextEntrance();
-    }, 520);
+    }, 500);
   }
 
   function startSlider() {
@@ -382,6 +438,7 @@
   });
 
   // Initial cinematic reveal on page load
+  applySlideCopy(0);
   if (heroCenter) {
     requestAnimationFrame(() => triggerHeroTextEntrance());
   }
