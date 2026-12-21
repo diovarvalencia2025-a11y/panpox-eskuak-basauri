@@ -332,7 +332,7 @@
     const img = slideEl?.querySelector("img");
     if (!img) return;
     img.style.transition = "none";
-    img.style.transform = "scale(1.13)";
+    img.style.transform = "scale(1.07)";
     void img.offsetWidth;
     img.style.transition = "";
     img.style.transform = "";
