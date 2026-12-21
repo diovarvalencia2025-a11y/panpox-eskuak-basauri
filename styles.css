@@ -468,12 +468,14 @@ input {
   transform: scale(1.0);
 }
 
-/* Ultra-clean transparent scrim: 100% full-brightness vivid photo, only a soft whisper behind centered text */
+/* Ultra-clean transparent scrim: 100% full-brightness vivid photo, only soft local halo behind text + bottom bar */
 .hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: radial-gradient(ellipse 56% 44% at 50% 52%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0) 100%);
+  background:
+    radial-gradient(ellipse 58% 42% at 50% 48%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.65) 100%);
   pointer-events: none;
 }
 
@@ -566,12 +568,16 @@ input {
   font-family: var(--font-script);
   font-size: clamp(3.1rem, 6.2vw, 5.4rem);
   font-weight: 400;
-  color: #d9c1a3;
-  line-height: 0.85;
-  margin-bottom: -0.22em;
+  color: #f4e4cd;
+  -webkit-text-stroke: 0.4px rgba(244, 228, 205, 0.45);
+  line-height: 1;
+  margin-bottom: 0.08em;
   position: relative;
   z-index: 2;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.95),
+    0 4px 26px rgba(0, 0, 0, 0.88),
+    0 0 44px rgba(0, 0, 0, 0.72);
 }
 
 .hero-display {
@@ -584,7 +590,9 @@ input {
   line-height: 1.02;
   color: #ffffff;
   margin-bottom: 1.15rem;
-  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.48);
+  text-shadow:
+    0 3px 16px rgba(0, 0, 0, 0.85),
+    0 10px 40px rgba(0, 0, 0, 0.65);
 }
 
 .hero-display.is-long {
@@ -715,10 +723,11 @@ input {
   align-items: center;
   gap: 1.25rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
   white-space: nowrap;
 }
 
