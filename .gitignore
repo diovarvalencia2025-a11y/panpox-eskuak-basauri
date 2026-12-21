@@ -1,0 +1,9 @@
+# Notas comerciales privadas (se mantienen en local, no se suben a GitHub)
+PROPUESTA-VENTA.md
+RESENAS-Y-TARIFAS.md
+
+# Archivos temporales y descartes
+assets/work-hojas-nude.jpg
+assets/hero-slide-*.jpg
+.DS_Store
+Thumbs.db
